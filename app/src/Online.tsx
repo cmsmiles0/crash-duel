@@ -52,8 +52,12 @@ function Bridge({ onChange }: Pick<Props, "onChange">) {
               ? "Wallet app on this phone"
               : adapter.name,
           icon: adapter.icon,
-          // Selecting a wallet also connects it, because autoConnect is on.
-          connect: () => select(adapter.name),
+          // Selecting a wallet also connects it, because autoConnect is on. One already selected
+          // but not connected, after a visit cut short, would ignore that, so ask it directly.
+          connect: () => {
+            if (adapter === chosen?.adapter) adapter.connect().catch(console.error);
+            else select(adapter.name);
+          },
         })),
       disconnect: () => void disconnect().catch(console.error),
     });

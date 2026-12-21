@@ -1913,37 +1913,45 @@ a.proof {
   border-radius: 20px 20px 0 0;
   box-shadow: 0 0 0 1px var(--ring-2);
   overscroll-behavior: contain;
-  opacity: 0;
-  transform: translateY(28px);
-  transition:
-    opacity 200ms ease-out,
-    transform 260ms var(--ease),
-    overlay 260ms allow-discrete,
-    display 260ms allow-discrete;
 }
+/* Visible by default: the animation only adds the entrance, so it can never leave the
+   window open but unseen. */
 .sheet[open] {
-  opacity: 1;
-  transform: none;
+  animation: sheet-in 260ms var(--ease);
 }
 .sheet::backdrop {
   background: #05020e;
-  opacity: 0;
-  transition:
-    opacity 200ms ease-out,
-    overlay 260ms allow-discrete,
-    display 260ms allow-discrete;
-}
-.sheet[open]::backdrop {
   opacity: 0.66;
+  animation: backdrop-in 200ms ease-out;
 }
-@starting-style {
-  .sheet[open] {
+@keyframes sheet-in {
+  from {
     opacity: 0;
     transform: translateY(28px);
   }
-  .sheet[open]::backdrop {
+}
+@keyframes backdrop-in {
+  from {
     opacity: 0;
   }
+}
+/* The ?check readout */
+.check {
+  position: fixed;
+  inset: 64px 8px auto;
+  width: auto;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 12px;
+  font: 500 12px/1.5 inherit;
+  font-family: inherit;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  color: #d9ccff;
+  background: #05020ee6;
+  pointer-events: none;
+  z-index: 99;
 }
 .sheet-body {
   display: grid;

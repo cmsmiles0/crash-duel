@@ -162,8 +162,8 @@ export default function App() {
   }, [phase]);
 
   const openSheet = useCallback(() => {
+    setSheet(true); // first, so nothing about sound can keep the window shut
     sound.whoosh();
-    setSheet(true);
   }, []);
   const closeSheet = useCallback(() => setSheet(false), []);
   const funded = useCallback(async () => {

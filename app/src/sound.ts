@@ -83,14 +83,18 @@ function voice() {
 
 function play(key: string) {
   if (muted) return;
-  // Effects are short enough to write on the spot if the worker has not got there yet.
-  if (!urls.has(key)) keep(key, write(key));
-  lastPlayed = performance.now();
-  const a = voice();
-  a.src = urls.get(key)!;
-  a.play().catch(() => {
-    // Blocked or no sound device. The game works the same.
-  });
+  try {
+    // Effects are short enough to write on the spot if the worker has not got there yet.
+    if (!urls.has(key)) keep(key, write(key));
+    lastPlayed = performance.now();
+    const a = voice();
+    a.src = urls.get(key)!;
+    a.play().catch(() => {
+      // Blocked or no sound device. The game works the same.
+    });
+  } catch (error) {
+    console.error(error); // A missing sound must never stop the button that made it.
+  }
 }
 
 function unlock() {
