@@ -1,0 +1,12 @@
+# Build output
+target/
+app/dist/
+node_modules/
+.anchor/
+test-ledger/
+
+# Keys and secrets never belong in git
+*-keypair.json
+id.json
+.env
+.env.*
